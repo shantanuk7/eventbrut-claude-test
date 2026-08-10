@@ -17,9 +17,11 @@ export default function Navbar() {
         EventBrut
       </Link>
       <div className="flex items-center gap-4">
-        <Link to="/" className="text-sm font-bold uppercase hover:underline">
-          Events
-        </Link>
+        {user && (
+          <Link to="/" className="text-sm font-bold uppercase hover:underline">
+            Events
+          </Link>
+        )}
         {user?.role === 'CUSTOMER' && (
           <Link to="/my-registrations" className="text-sm font-bold uppercase hover:underline">
             My Registrations

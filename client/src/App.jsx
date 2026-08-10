@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
 import ProtectedRoute from './components/layout/ProtectedRoute'
+import { useAuth } from './hooks/useAuth'
+import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import EventListPage from './pages/EventListPage'
@@ -11,13 +13,18 @@ import MyRegistrationsPage from './pages/MyRegistrationsPage'
 import NotFoundPage from './pages/NotFoundPage'
 
 function App() {
+  const { user, loading } = useAuth()
+
   return (
     <div className="min-h-screen">
       <Navbar />
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/" element={<EventListPage />} />
+        <Route
+          path="/"
+          element={loading ? null : user ? <EventListPage /> : <LandingPage />}
+        />
         <Route path="/events/:id" element={<EventDetailPage />} />
 
         <Route element={<ProtectedRoute role="MANAGER" />}>
