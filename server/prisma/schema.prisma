@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  MANAGER
+  CUSTOMER
+}
+
+model User {
+  id           String   @id @default(uuid())
+  username     String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  eventsOwned   Event[]        @relation("EventManager")
+  registrations Registration[]
+
+  @@map("users")
+}
+
+model Event {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  dateTime    DateTime
+  location    String
+  capacity    Int?
+  managerId   String
+  manager     User     @relation("EventManager", fields: [managerId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  registrations Registration[]
+
+  @@index([managerId])
+  @@index([dateTime])
+  @@map("events")
+}
+
+model Registration {
+  id         String   @id @default(uuid())
+  eventId    String
+  customerId String
+  event      Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  customer   User     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([eventId, customerId])
+  @@index([customerId])
+  @@map("registrations")
+}

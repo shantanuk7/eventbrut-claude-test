@@ -1,0 +1,12 @@
+{
+  "name": "event-management-app",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -n CLIENT,SERVER -c blue,green \"npm --prefix client run dev\" \"npm --prefix server run dev\"",
+    "install:all": "npm --prefix client install && npm --prefix server install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
